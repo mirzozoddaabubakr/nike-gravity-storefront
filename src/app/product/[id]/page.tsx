@@ -49,7 +49,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
               <ImageSequenceScrubber 
                 scrollYProgress={scrollYProgress}
                 frameCount={80}
-                imagePathBuilder={(frameNum) => getSequencePath(resolvedParams.id, frameNum)}
+                imagePathBuilder={(frame) => `/images/sequences/${resolvedParams.id}/${frame}.webp`}
               />
             </div>
         </div>

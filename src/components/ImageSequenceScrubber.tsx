@@ -18,24 +18,32 @@ export default function ImageSequenceScrubber({ scrollYProgress, frameCount, ima
     let mounted = true;
     const loadedImages: HTMLImageElement[] = [];
 
-    for (let i = 0; i < frameCount; i++) {
-      const img = new window.Image();
-      const frameNum = i.toString().padStart(3, '0');
-      img.src = imagePathBuilder(frameNum);
-      
-      // Draw first frame immediately to preempt scroll actions
-      if (i === 0) {
-        img.onload = () => {
-          if (mounted && canvasRef.current && img.naturalWidth > 0) {
-             const ctx = canvasRef.current.getContext("2d");
-             if (ctx) ctx.drawImage(img, 0, 0, canvasRef.current.width, canvasRef.current.height);
-          }
-        };
+    // 1. Instantly load ONLY the first frame to establish LCP.
+    const firstImg = new window.Image();
+    firstImg.src = imagePathBuilder("000");
+    firstImg.onload = () => {
+      if (mounted && canvasRef.current && firstImg.naturalWidth > 0) {
+         const ctx = canvasRef.current.getContext("2d");
+         if (ctx) ctx.drawImage(firstImg, 0, 0, canvasRef.current.width, canvasRef.current.height);
       }
-      loadedImages.push(img);
-    }
-    setImages(loadedImages);
-    return () => { mounted = false; };
+    };
+    loadedImages[0] = firstImg;
+    
+    // 2. Aggressively DEFER all subsequent frames to avoid blocking React Hydration and TTI
+    const deferPreload = setTimeout(() => {
+      for (let i = 1; i < frameCount; i++) {
+        const img = new window.Image();
+        const frameNum = i.toString().padStart(3, '0');
+        img.src = imagePathBuilder(frameNum);
+        loadedImages[i] = img;
+      }
+      if (mounted) setImages([...loadedImages]);
+    }, 800);
+
+    return () => { 
+      mounted = false; 
+      clearTimeout(deferPreload);
+    };
   }, [frameCount, imagePathBuilder]);
 
   useEffect(() => {

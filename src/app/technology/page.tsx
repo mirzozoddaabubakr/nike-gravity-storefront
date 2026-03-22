@@ -40,7 +40,7 @@ export default function TechnologyPage() {
         <div className="w-full lg:w-1/2 aspect-square relative bg-secondary rounded-[2rem] overflow-hidden order-1 lg:order-2 border border-border/40">
            {/* Grounded Material Action Shot instead of abstract space */}
            <Image 
-             src="/images/macro_material.png"
+             src="/images/macro_material.webp"
              alt="Close up of Reactive Polymer Mesh and Midsole"
              fill
              className="object-cover"

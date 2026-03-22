@@ -9,12 +9,12 @@ import AnimatedTextReveal from "@/components/AnimatedTextReveal";
 const CATEGORIES = ["All", "Running", "Lifestyle", "Limited", "Accessories"];
 
 const MOCK_PRODUCTS = [
-  { id: "prod_x1", name: "Model X-1", price: "$240", tag: "Running", image: "/images/model_x1.png" },
-  { id: "prod_l1", name: "Lumina Core", price: "$320", tag: "Limited", image: "/images/lumina_core.png" },
-  { id: "prod_c1", name: "Core Lite", price: "$160", tag: "Lifestyle", image: "/images/core_lite.png" },
-  { id: "prod_c2", name: "Core Pro", price: "$190", tag: "Running", image: "/images/core_pro.png" },
-  { id: "prod_a1", name: "Zero-G Socks", price: "$40",  tag: "Accessories", image: "/images/zero_g_socks.png" },
-  { id: "prod_x2", name: "Model X-2 Concept", price: "$280", tag: "Limited", image: "/images/model_x2.png" },
+  { id: "prod_x1", name: "Model X-1", price: "$240", tag: "Running", image: "/images/model_x1.webp" },
+  { id: "prod_l1", name: "Lumina Core", price: "$320", tag: "Limited", image: "/images/lumina_core.webp" },
+  { id: "prod_c1", name: "Core Lite", price: "$160", tag: "Lifestyle", image: "/images/core_lite.webp" },
+  { id: "prod_c2", name: "Core Pro", price: "$190", tag: "Running", image: "/images/core_pro.webp" },
+  { id: "prod_a1", name: "Zero-G Socks", price: "$40",  tag: "Accessories", image: "/images/zero_g_socks.webp" },
+  { id: "prod_x2", name: "Model X-2 Concept", price: "$280", tag: "Limited", image: "/images/model_x2.webp" },
 ];
 
 export default function ShopPage() {

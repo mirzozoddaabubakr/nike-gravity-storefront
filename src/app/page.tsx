@@ -22,7 +22,7 @@ export default function Home() {
       <section className="relative h-[100svh] w-full overflow-hidden bg-black flex flex-col justify-end pb-12 lg:pb-24 px-6 lg:px-16 text-white pt-32">
         <motion.div style={{ scale: heroScale, y: heroY }} className="absolute inset-0 z-0">
            <Image 
-              src="/images/core_pro.png"
+              src="/images/core_pro.webp"
               alt="Model X-1 Performance Footwear"
               fill
               className="object-cover object-center lg:object-top"
@@ -108,7 +108,7 @@ export default function Home() {
                   className="w-full h-full relative z-0"
                 >
                   <Image 
-                     src="/images/model_x1.png"
+                     src="/images/model_x1.webp"
                      alt="Model X-1"
                      fill
                      sizes="(max-width: 768px) 100vw, 50vw"
@@ -130,7 +130,7 @@ export default function Home() {
                   <span className="text-2xl font-black">$190</span>
                 </div>
                 <motion.div className="absolute inset-0 w-full h-full" whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300, damping: 30 }}>
-                  <Image src="/images/core_pro.png" alt="Core Pro" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-bottom opacity-90 group-hover:opacity-100 transition-opacity" />
+                  <Image src="/images/core_pro.webp" alt="Core Pro" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-bottom opacity-90 group-hover:opacity-100 transition-opacity" />
                 </motion.div>
                 <div className="relative z-10 mt-auto">
                   <h3 className="text-4xl lg:text-5xl font-black uppercase tracking-tighter text-white drop-shadow-lg">Core Pro</h3>
@@ -143,7 +143,7 @@ export default function Home() {
                   <span className="text-2xl font-black">$320</span>
                 </div>
                 <motion.div className="absolute inset-0 w-full h-full" whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300, damping: 30 }}>
-                  <Image src="/images/lumina_core.png" alt="Lumina Core" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-center opacity-80 group-hover:opacity-100 transition-opacity" />
+                  <Image src="/images/lumina_core.webp" alt="Lumina Core" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-center opacity-80 group-hover:opacity-100 transition-opacity" />
                 </motion.div>
                 <div className="relative z-10 mt-auto">
                   <h3 className="text-4xl lg:text-5xl font-black uppercase tracking-tighter drop-shadow-lg">Lumina</h3>
@@ -164,7 +164,7 @@ export default function Home() {
            viewport={{ once: true }}
            className="absolute inset-0 w-full h-full opacity-60"
         >
-          <Image src="/images/macro_material.png" alt="Material" fill className="object-cover" />
+          <Image src="/images/macro_material.webp" alt="Material" fill className="object-cover" />
         </motion.div>
         
         <div className="relative z-10 flex flex-col items-center text-center px-6">
