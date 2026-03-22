@@ -111,6 +111,7 @@ export default function Home() {
                      src="/images/model_x1.png"
                      alt="Model X-1"
                      fill
+                     sizes="(max-width: 768px) 100vw, 50vw"
                      className="object-contain p-12 drop-shadow-2xl"
                   />
                 </motion.div>
@@ -129,7 +130,7 @@ export default function Home() {
                   <span className="text-2xl font-black">$190</span>
                 </div>
                 <motion.div className="absolute inset-0 w-full h-full" whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300, damping: 30 }}>
-                  <Image src="/images/core_pro.png" alt="Core Pro" fill className="object-cover object-bottom opacity-90 group-hover:opacity-100 transition-opacity" />
+                  <Image src="/images/core_pro.png" alt="Core Pro" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-bottom opacity-90 group-hover:opacity-100 transition-opacity" />
                 </motion.div>
                 <div className="relative z-10 mt-auto">
                   <h3 className="text-4xl lg:text-5xl font-black uppercase tracking-tighter text-white drop-shadow-lg">Core Pro</h3>
@@ -142,7 +143,7 @@ export default function Home() {
                   <span className="text-2xl font-black">$320</span>
                 </div>
                 <motion.div className="absolute inset-0 w-full h-full" whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300, damping: 30 }}>
-                  <Image src="/images/lumina_core.png" alt="Lumina Core" fill className="object-cover object-center opacity-80 group-hover:opacity-100 transition-opacity" />
+                  <Image src="/images/lumina_core.png" alt="Lumina Core" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-center opacity-80 group-hover:opacity-100 transition-opacity" />
                 </motion.div>
                 <div className="relative z-10 mt-auto">
                   <h3 className="text-4xl lg:text-5xl font-black uppercase tracking-tighter drop-shadow-lg">Lumina</h3>
