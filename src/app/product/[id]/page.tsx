@@ -5,9 +5,8 @@ import { useRef, useState, use } from "react";
 import AnimatedTextReveal from "@/components/AnimatedTextReveal";
 import MagneticButton from "@/components/MagneticButton";
 import { useCart } from "@/hooks/useCart";
-import ImageSequenceScrubber from "@/components/ImageSequenceScrubber";
+import VideoSequenceScrubber from "@/components/VideoSequenceScrubber";
 
-// Dynamic Themes
 const ROOM_THEMES: Record<string, { title: string, price: string, upper: string, midsole: string, env: string }> = {
   "prod_x1": { title: "Model X-1", price: "$240.00 USD", upper: "Reactive Polymer Mesh", midsole: "Segmented Foam", env: "City" }, 
   "prod_l1": { title: "Lumina Core", price: "$320.00 USD", upper: "Luminescent Knit", midsole: "Capacitor Unit", env: "Studio" }, 
@@ -16,18 +15,6 @@ const ROOM_THEMES: Record<string, { title: string, price: string, upper: string,
   "prod_a1": { title: "Zero-G Socks", price: "$40.00 USD", upper: "Compressive Knit", midsole: "N/A", env: "Warehouse" }, 
   "prod_x2": { title: "Model X-2 Concept", price: "$280.00 USD", upper: "Translucent Icy Layer", midsole: "Proto-Foam", env: "Apartment" },
   "default": { title: "Concept Silhouette", price: "$280.00 USD", upper: "Unknown", midsole: "Unknown", env: "Void" }
-};
-
-const getSequencePath = (id: string, frameNum: string) => {
-  switch(id) {
-    case "prod_c1": return `/animation_frames_1/Product_animation_reveals_202603222033 (1)_${frameNum}.jpg`;
-    case "prod_x1": return `/animation_frames_2/Product_animation_reveals_202603222039 (1)_${frameNum}.jpg`;
-    case "prod_l1": return `/animation_frames_3/Product_animation_reveals_202603222059_${frameNum}.jpg`;
-    case "prod_c2": return `/animation_frames/Product_animation_reveals_202603222033_${frameNum}.jpg`;
-    case "prod_x2": return `/animation_frames_x2/Product_animation_reveals_202603222039 (2)_${frameNum}.jpg`;
-    case "prod_a1": return `/animation_frames_socks/Product_animation_reveals_202603222039_${frameNum}.jpg`;
-    default: return `/animation_frames/Product_animation_reveals_202603222033_${frameNum}.jpg`;
-  }
 };
 
 export default function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -43,13 +30,12 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
     <main ref={containerRef} className="relative w-full min-h-[300vh] bg-background font-sans selection:bg-accent selection:text-white">
       <div className="flex flex-col lg:flex-row w-full h-full max-w-[1800px] mx-auto">
         
-        {/* LEFT COLUMN: UNIVERSAL FRAME SCRUBBER */}
+        {/* LEFT COLUMN: HARDWARE VIDEO SCRUBBER */}
         <div className="w-full lg:w-1/2 h-[60vh] lg:h-screen sticky top-0 flex items-center justify-center p-6 lg:p-16 z-10 lg:pl-16">
             <div className="w-full max-w-[800px] flex items-center justify-center">
-              <ImageSequenceScrubber 
+              <VideoSequenceScrubber 
                 scrollYProgress={scrollYProgress}
-                frameCount={80}
-                imagePathBuilder={(frame) => `/images/sequences/${resolvedParams.id}/${frame}.webp`}
+                videoSrc={`/videos/sequences/${resolvedParams.id}.mp4`}
               />
             </div>
         </div>
