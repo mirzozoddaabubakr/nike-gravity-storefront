@@ -4,6 +4,7 @@ import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Header from "@/components/Header";
+import GlobalPreloader from "@/components/GlobalPreloader";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -22,14 +23,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${inter.variable} antialiased`}
-      >
+      <body className={`${inter.variable} antialiased selection:bg-accent selection:text-white`}>
         <ThemeProvider>
-          <SmoothScroll>
-            <Header />
-            {children}
-          </SmoothScroll>
+          <GlobalPreloader>
+            <SmoothScroll>
+              <Header />
+              {children}
+            </SmoothScroll>
+          </GlobalPreloader>
         </ThemeProvider>
       </body>
     </html>
