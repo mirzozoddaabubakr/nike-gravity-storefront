@@ -28,6 +28,14 @@ export function ThemeProvider({
         const root = window.document.documentElement;
         root.classList.remove("light", "dark");
         root.classList.add(theme);
+
+        // World Popular: Trigger Glitch Recalibration
+        root.classList.add("glitch-recalibrate");
+        const timeout = setTimeout(() => {
+            root.classList.remove("glitch-recalibrate");
+        }, 400); // Match animation duration (0.4s)
+
+        return () => clearTimeout(timeout);
     }, [theme]);
 
     const setTheme = (newTheme: Theme) => {

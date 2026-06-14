@@ -1,84 +1,74 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import AnimatedTextReveal from "@/components/AnimatedTextReveal";
 import Image from "next/image";
-
+import VelocityScroll from "@/components/VelocityScroll";
+import UniverseCanvas from "@/components/UniverseCanvas";
+import GlassPanel from "@/components/GlassPanel";
 export default function TechnologyPage() {
+  const containerRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start start", "end end"] });
+
+  const blueprintY = useTransform(scrollYProgress, [0, 0.5], [0, 200]);
+  const blueprintRotate = useTransform(scrollYProgress, [0, 0.5], [0, -10]);
+
   return (
-    <main className="min-h-screen bg-background text-foreground font-sans pt-40 pb-48">
-      {/* 1. Header Area */}
-      <section className="px-6 lg:px-16 max-w-[1800px] mx-auto mb-32 flex flex-col items-center text-center">
-        <h1 className="text-sm font-bold uppercase tracking-widest text-muted-foreground mb-8">Engineering & Materials</h1>
-        <AnimatedTextReveal 
-          text="The Anatomy of Motion." 
-          className="text-5xl md:text-[6rem] font-bold tracking-tighter leading-none mb-8" 
-        />
-        <p className="text-xl md:text-2xl text-foreground/80 max-w-2xl font-medium">
-          Every component exists to eliminate resistance. No decorative overlays, no excess weight. Pure kinetic efficiency.
-        </p>
+    <main ref={containerRef} className="relative min-h-[300vh] bg-background text-foreground overflow-hidden">
+      <UniverseCanvas />
+      <section className="sticky top-0 h-screen flex flex-col items-center justify-center z-10 p-6 text-center">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/40 to-background" />
+        <span className="text-accent text-[10px] font-black uppercase tracking-[0.4em] mb-8 block relative z-10">Mathematics of Motion</span>
+        <AnimatedTextReveal text="THE ANATOMY." className="text-[12vw] font-black tracking-tighter leading-[0.8] mb-12 relative z-10" />
       </section>
 
-      {/* 2. Core Material Diagram */}
-      <section className="px-6 lg:px-16 max-w-[1800px] mx-auto flex flex-col lg:flex-row gap-16 items-center mb-40">
-        <div className="w-full lg:w-1/2 flex flex-col gap-12 order-2 lg:order-1">
-          <div>
-            <h3 className="text-3xl font-bold tracking-tight mb-4">Reactive Polymer Mesh</h3>
-            <p className="text-lg text-muted-foreground font-medium leading-relaxed">
-              Woven from continuous strands of high-tensile polymer, the upper adapts dynamically to the foot's thermal expansion during peak exertion. Strategic laser perforations reduce thermal load by 18% compared to standard meshes constraints.
-            </p>
+      <div className="relative z-20 flex flex-col gap-[30vh] pb-[50vh]">
+        <section className="px-6 lg:px-24 flex flex-col lg:flex-row gap-24 items-center max-w-[1800px] mx-auto">
+          <div className="w-full lg:w-1/2">
+             <GlassPanel className="p-12 md:p-20 border-white/10 backdrop-blur-[40px] relative overflow-hidden group">
+                <h3 className="text-accent text-[10px] font-black uppercase tracking-[0.3em] mb-10 block">01 / Chassis</h3>
+                <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-12 leading-none">Tensile Weave.</h2>
+                <p className="text-xl md:text-2xl text-white/50 leading-relaxed font-medium">Constructed from strands of proprietary high-tensile polymer, the upper adapts dynamically to the foot’s thermal expansion.</p>
+             </GlassPanel>
           </div>
-          <div className="h-[1px] w-full bg-border" />
-          <div>
-            <h3 className="text-3xl font-bold tracking-tight mb-4">Kinetic Capacitor Midsole</h3>
-            <p className="text-lg text-muted-foreground font-medium leading-relaxed">
-              We discarded standard EVA foams. Our segmented mid-layer architecture acts as a mechanical spring, compressing under heel strike and rebounding violently at toe-off, delivering 88% overall energy return.
-            </p>
+          <div className="w-full lg:w-1/2 relative aspect-square">
+             <motion.div style={{ y: blueprintY, rotate: blueprintRotate }} className="w-full h-full rounded-[4rem] overflow-hidden border border-white/5 bg-accent/5 flex items-center justify-center">
+                <Image src="/images/macro_material.webp" alt="Anatomy" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover opacity-80" />
+             </motion.div>
           </div>
-        </div>
+        </section>
         
-        <div className="w-full lg:w-1/2 aspect-square relative bg-secondary rounded-[2rem] overflow-hidden order-1 lg:order-2 border border-border/40">
-           {/* Grounded Material Action Shot instead of abstract space */}
-           <Image 
-             src="/images/macro_material.webp"
-             alt="Close up of Reactive Polymer Mesh and Midsole"
-             fill
-             className="object-cover"
-           />
-           {/* HUD / Diagram Overlay Lines */}
-           <div className="absolute top-1/4 left-[10%] w-32 md:w-48 h-[1px] bg-white mix-blend-difference" />
-           <div className="absolute top-1/4 left-[10%] -translate-y-[150%] text-xs font-bold uppercase tracking-widest text-white mix-blend-difference">Tensile Mesh</div>
-           
-           <div className="absolute bottom-1/3 right-[10%] w-32 md:w-48 h-[1px] bg-white mix-blend-difference" />
-           <div className="absolute bottom-1/3 right-[10%] -translate-y-[150%] text-xs font-bold uppercase tracking-widest text-white mix-blend-difference">Capacitor Unit</div>
-        </div>
-      </section>
-      
-      {/* 3. Structural Specs List */}
-      <section className="px-6 lg:px-16 max-w-[1800px] mx-auto flex flex-col items-center mb-24">
-         <div className="w-full max-w-4xl bg-secondary rounded-[2rem] p-8 md:p-16 border border-border/40">
-            <h2 className="text-3xl font-bold tracking-tight mb-10 text-center">Technical Specifications</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-8 text-lg font-medium">
-              <div className="flex flex-col gap-2 border-b border-border/50 pb-4">
-                 <span className="text-sm text-muted-foreground">Geometry</span>
-                 <span>8mm Offset (24mm Forefoot, 32mm Heel)</span>
-              </div>
-              <div className="flex flex-col gap-2 border-b border-border/50 pb-4">
-                 <span className="text-sm text-muted-foreground">Weight</span>
-                 <span>195g (US Men's 9)</span>
-              </div>
-              <div className="flex flex-col gap-2 border-b border-border/50 pb-4 md:border-b-0 md:pb-0">
-                 <span className="text-sm text-muted-foreground">Traction</span>
-                 <span>Micro-carbon rubber (Strategic zones)</span>
-              </div>
-              <div className="flex flex-col gap-2">
-                 <span className="text-sm text-muted-foreground">Lacing</span>
-                 <span>Asymmetrical lockdown array</span>
-              </div>
-            </div>
-         </div>
-      </section>
+        <section className="px-6 lg:px-24 flex flex-col lg:flex-row-reverse gap-24 items-center max-w-[1800px] mx-auto">
+          <div className="w-full lg:w-1/2">
+             <GlassPanel className="p-12 md:p-20 border-white/10 backdrop-blur-[40px] relative">
+                <h3 className="text-accent text-[10px] font-black uppercase tracking-[0.3em] mb-10 block">02 / Midsole</h3>
+                <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-12 leading-none">Force Conversion.</h2>
+                <p className="text-xl md:text-2xl text-white/50 leading-relaxed font-medium">
+                   We discarded standard EVA foams. Our segmented mid-layer architecture acts as a mechanical spring, delivering 88% overall energy return.
+                </p>
+                <div className="mt-12 w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                   <motion.div 
+                     initial={{ width: 0 }}
+                     whileInView={{ width: "88%" }}
+                     transition={{ duration: 2, ease: "easeOut" }}
+                     className="h-full bg-accent"
+                   />
+                </div>
+                <div className="mt-4 flex justify-between font-mono text-[10px] uppercase text-white/20">
+                   <span>Input Loss: 12%</span>
+                   <span>Conversion Yield: 88%</span>
+                </div>
+             </GlassPanel>
+          </div>
+          <div className="w-full lg:w-1/2 relative aspect-square flex items-center justify-center">
+             <div className="w-[80%] h-[80%] bg-white/5 rounded-full blur-[80px] animate-pulse" />
+             <div className="absolute text-accent text-9xl font-black tracking-tighter opacity-20">SPRNG</div>
+          </div>
+        </section>
 
+        <VelocityScroll text="REACTIVE POLYMER MESH / KINETIC CAPACITOR / THERMAL SCAN / " />
+      </div>
     </main>
   );
 }

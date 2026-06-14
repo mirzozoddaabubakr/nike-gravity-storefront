@@ -1,110 +1,122 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import Link from "next/link";
-import Image from "next/image";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import AnimatedTextReveal from "@/components/AnimatedTextReveal";
+import Image from "next/image";
+import Link from "next/link";
+import UniverseCanvas from "@/components/UniverseCanvas";
+import GlassPanel from "@/components/GlassPanel";
 
-const CATEGORIES = ["All", "Running", "Lifestyle", "Limited", "Accessories"];
+const CATEGORIES = ["All", "Performance", "Lifestyle", "Limited Edition"];
 
-const MOCK_PRODUCTS = [
-  { id: "prod_x1", name: "Model X-1", price: "$240", tag: "Running", image: "/images/model_x1.webp" },
-  { id: "prod_l1", name: "Lumina Core", price: "$320", tag: "Limited", image: "/images/lumina_core.webp" },
-  { id: "prod_c1", name: "Core Lite", price: "$160", tag: "Lifestyle", image: "/images/core_lite.webp" },
-  { id: "prod_c2", name: "Core Pro", price: "$190", tag: "Running", image: "/images/core_pro.webp" },
-  { id: "prod_a1", name: "Zero-G Socks", price: "$40",  tag: "Accessories", image: "/images/zero_g_socks.webp" },
-  { id: "prod_x2", name: "Model X-2 Concept", price: "$280", tag: "Limited", image: "/images/model_x2.webp" },
+const PRODUCTS = [
+  { id: "prod_x1", name: "Model X-1", price: "240.00", category: "Performance", img: "/images/model_x1.png" },
+  { id: "prod_l1", name: "Lumina Core", price: "320.00", category: "Limited Edition", img: "/images/lumina_core.png" },
+  { id: "prod_c1", name: "Core Lite", price: "160.00", category: "Lifestyle", img: "/images/core_lite.png" },
+  { id: "prod_c2", name: "Core Pro", price: "190.00", category: "Performance", img: "/images/core_pro.webp" },
+  { id: "prod_a1", name: "Zero-G Socks", price: "40.00", category: "Lifestyle", img: "/images/zero_g_socks.webp" },
+  { id: "prod_x2", name: "Model X-2 Concept", price: "280.00", category: "Limited Edition", img: "/images/model_x2.webp" },
 ];
 
 export default function ShopPage() {
-  const [activeFilter, setActiveFilter] = useState("All");
-
-  const filteredProducts = MOCK_PRODUCTS.filter(
-    (p) => activeFilter === "All" || p.tag === activeFilter
-  );
+  const [activeCategory, setActiveCategory] = useState("All");
+  const filteredProducts = PRODUCTS.filter(p => activeCategory === "All" || p.category === activeCategory);
 
   return (
-    <main className="min-h-screen pt-40 px-6 lg:px-16 max-w-[1800px] mx-auto pb-48 font-sans selection:bg-accent selection:text-white">
+    <main className="relative min-h-screen bg-background text-foreground overflow-hidden pb-48">
+      <UniverseCanvas />
       
-      {/* 1. Shop Header & Minimal Filters */}
-      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-24 gap-12 relative z-20 border-b-[4px] border-foreground pb-12">
-        <div>
-          <AnimatedTextReveal 
-            text="The Division." 
-            className="text-6xl md:text-[8rem] font-black uppercase tracking-tighter mb-6 block leading-none" 
-          />
-          <p className="text-2xl font-bold max-w-md uppercase tracking-wide">
-            Performance hardware.
-          </p>
-        </div>
+      <div className="relative z-10 pt-40 px-6 md:px-12 max-w-[1700px] mx-auto">
         
-        {/* Solid Sharp Filter Bar */}
-        <div className="sticky top-24 z-30">
-          <div className="flex gap-2 overflow-x-auto max-w-full md:max-w-max hide-scrollbar">
+        {/* Header & Filter */}
+        <section className="flex flex-col lg:flex-row justify-between items-end gap-12 mb-32 border-b border-white/5 pb-16">
+          <div className="flex flex-col gap-4">
+             <span className="text-accent text-[10px] font-black uppercase tracking-[0.4em]">Unit Selection</span>
+             <AnimatedTextReveal text="FOUNDRY." className="text-[12vw] font-black tracking-tighter leading-[0.8]" />
+          </div>
+          
+          <GlassPanel className="p-2 rounded-2xl border-white/5 bg-white/5 flex gap-2 backdrop-blur-3xl">
             {CATEGORIES.map((cat) => (
-              <button 
+              <button
                 key={cat}
-                onClick={() => setActiveFilter(cat)}
-                className={`px-8 py-3 font-black uppercase text-sm transition-all duration-300 border-2 ${
-                  activeFilter === cat 
-                    ? 'border-foreground bg-foreground text-background scale-[0.98]' 
-                    : 'border-border text-foreground hover:border-foreground bg-background hover:bg-secondary'
+                onClick={() => setActiveCategory(cat)}
+                className={`px-8 py-4 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all duration-500 ${
+                  activeCategory === cat 
+                    ? 'bg-accent text-accent-foreground shadow-[0_0_20px_rgba(var(--accent-rgb),0.3)]' 
+                    : 'text-white/40 hover:text-white hover:bg-white/5'
                 }`}
               >
                 {cat}
               </button>
             ))}
-          </div>
+          </GlassPanel>
+        </section>
+
+        {/* Product Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <AnimatePresence mode="popLayout">
+            {filteredProducts.map((product, i) => (
+              <motion.div
+                key={product.id}
+                layout
+                initial={{ opacity: 0, filter: "blur(20px)", scale: 0.95 }}
+                animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
+                exit={{ opacity: 0, filter: "blur(20px)", scale: 0.95 }}
+                transition={{ 
+                  duration: 0.8, 
+                  delay: i * 0.05,
+                  ease: [0.16, 1, 0.3, 1] 
+                }}
+                className="group relative"
+              >
+                <Link href={`/product/${product.id}`}>
+                  <GlassPanel className="relative aspect-[4/5] p-10 flex flex-col justify-between border-white/5 bg-white/[0.02] hover:border-accent/30 transition-all duration-700 overflow-hidden">
+                    
+                    {/* HUD Scan Line */}
+                    <motion.div 
+                      animate={{ top: ["0%", "100%", "0%"] }}
+                      transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+                      className="absolute left-0 w-full h-[1px] bg-accent/20 opacity-0 group-hover:opacity-100 transition-opacity" 
+                    />
+
+                    <div className="relative z-10 flex flex-col gap-2">
+                       <span className="text-accent text-[8px] font-black uppercase tracking-[0.4em] opacity-0 group-hover:opacity-100 transition-all duration-500">Available Unit</span>
+                       <h3 className="text-3xl font-black uppercase tracking-tighter text-white">{product.name}</h3>
+                       <span className="text-xs font-mono text-white/30 tracking-widest uppercase">{product.category}</span>
+                    </div>
+
+                    <div className="relative w-full h-full flex items-center justify-center p-12">
+                       <div className="absolute inset-0 bg-accent opacity-0 group-hover:opacity-[0.03] blur-[100px] transition-opacity duration-700" />
+                       <motion.div 
+                         whileHover={{ scale: 1.15, rotate: -5 }}
+                         className="relative w-full h-full"
+                       >
+                         <Image 
+                           src={product.img} 
+                           alt={product.name} 
+                           fill 
+                           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                           className="object-contain filter drop-shadow-[0_40px_100px_rgba(0,0,0,0.8)]"
+                         />
+                       </motion.div>
+                    </div>
+
+                    <div className="relative z-10 flex justify-between items-end">
+                       <span className="text-2xl font-black text-white transition-all group-hover:text-accent">${product.price}</span>
+                       <button className="px-6 py-2 border border-white/10 rounded-full text-[8px] font-black uppercase tracking-widest text-white/40 group-hover:border-accent group-hover:text-accent transition-all">
+                          Initialize
+                       </button>
+                    </div>
+
+                  </GlassPanel>
+                </Link>
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
+
       </div>
-
-      {/* 2. Structured Product Grid (Athletic) */}
-      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-        <AnimatePresence mode="popLayout">
-          {filteredProducts.map((product, i) => (
-            <motion.div 
-              layout 
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
-              transition={{ type: "spring", stiffness: 300, damping: 30, delay: i * 0.05 }}
-              key={product.id} 
-              className="group relative flex flex-col bg-secondary/50 dark:bg-secondary/20 p-8 border-[4px] border-transparent hover:border-foreground transition-colors duration-300"
-            >
-              {/* Image-First Sharp Card */}
-              <Link href={`/product/${product.id}`} className="block relative w-full aspect-square md:aspect-[4/5] overflow-hidden mb-6 cursor-pointer">
-                 <motion.div className="w-full h-full relative" whileHover={{ scale: 1.08 }} transition={{ type: "spring", stiffness: 300, damping: 30 }}>
-                   <Image 
-                     src={product.image}
-                     alt={product.name}
-                     fill
-                     className="object-contain object-center drop-shadow-xl"
-                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                   />
-                 </motion.div>
-              </Link>
-              
-              {/* Aggressive Metadata */}
-              <div className="flex justify-between items-start">
-                <div className="flex flex-col">
-                  <span className="bg-foreground text-background px-3 py-1 text-[0.65rem] font-black uppercase tracking-widest self-start mb-3">
-                    {product.tag}
-                  </span>
-                  <Link href={`/product/${product.id}`}>
-                    <h3 className="text-3xl font-black uppercase tracking-tighter text-foreground group-hover:text-accent transition-colors">{product.name}</h3>
-                  </Link>
-                </div>
-                
-                <span className="text-2xl font-black text-foreground">
-                  {product.price}
-                </span>
-              </div>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </motion.div>
-
     </main>
   );
 }

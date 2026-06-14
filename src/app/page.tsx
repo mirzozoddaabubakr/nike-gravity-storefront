@@ -1,184 +1,118 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { useRef, useEffect } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import AnimatedTextReveal from "@/components/AnimatedTextReveal";
 import MagneticButton from "@/components/MagneticButton";
 import Link from "next/link";
 import Image from "next/image";
+import UniverseCanvas from "@/components/UniverseCanvas";
+import GlassPanel from "@/components/GlassPanel";
+import VelocityScroll from "@/components/VelocityScroll";
+import { withBasePath } from "@/lib/site";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export default function Home() {
   const containerRef = useRef(null);
+  const heroTextRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start start", "end end"] });
 
-// Aggressive parallax sweeps
-  const heroScale = useTransform(scrollYProgress, [0, 0.4], [1, 1.15]);
-  const heroY = useTransform(scrollYProgress, [0, 0.4], [0, 150]);
+  const heroScale = useTransform(scrollYProgress, [0, 0.2], [1, 0.8]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
+
+  useEffect(() => {
+    if (!heroTextRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.from(".char", {
+        y: 100,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.05,
+        ease: "power4.out",
+        delay: 0.5,
+      });
+    }, heroTextRef);
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <main ref={containerRef} className="relative w-full bg-background flex flex-col font-sans selection:bg-accent selection:text-white">
-      
-      {/* 1. ATHLETIC CAMPAIGN HERO (Full Bleed, High Intensity) */}
-      <section className="relative h-[100svh] w-full overflow-hidden bg-black flex flex-col justify-end pb-12 lg:pb-24 px-6 lg:px-16 text-white pt-32">
-        <motion.div style={{ scale: heroScale, y: heroY }} className="absolute inset-0 z-0">
-           <Image 
-              src="/images/core_pro.webp"
-              alt="Model X-1 Performance Footwear"
-              fill
-              className="object-cover object-center lg:object-top"
-              priority
-           />
-           {/* Aggressive gradient to ensure brutalist text legibility */}
-           <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/60 to-transparent" />
-           <div className="absolute inset-0 bg-black/20" /> {/* Slight global dim */}
-        </motion.div>
-        
-        <div className="relative z-10 w-full max-w-[1800px] mx-auto flex flex-col items-start gap-6">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ type: "spring", stiffness: 300, damping: 30, delay: 0.1 }}
-          >
-            <h1 className="text-[14vw] lg:text-[11vw] font-black uppercase tracking-tighter leading-[0.8] drop-shadow-2xl">
-              Defy<br/>Gravity.
-            </h1>
-          </motion.div>
-          
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ type: "spring", stiffness: 300, damping: 30, delay: 0.2 }}
-            className="flex flex-col sm:flex-row items-start sm:items-center gap-6 mt-4"
-          >
-            <MagneticButton>
-              <Link href="/shop" className="inline-flex items-center justify-center bg-white text-black px-10 py-5 rounded-full font-bold uppercase tracking-widest text-sm transition-transform hover:scale-105 active:scale-95">
-                Shop The Core Series
-              </Link>
-            </MagneticButton>
-            <p className="text-xl md:text-2xl font-semibold max-w-sm leading-tight text-white/90">
-              Maximum kinetic return. Zero excess weight.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* 2. STRUCTURAL STATEMENT (Sharp Contrast Blocks) */}
-      <section className="relative min-h-[60vh] w-full bg-background text-foreground py-32 px-6 lg:px-16 flex flex-col justify-center border-b-[8px] border-black dark:border-white">
-        <div className="max-w-[1800px] mx-auto w-full flex flex-col lg:flex-row gap-16 items-start">
-          <div className="w-full lg:w-2/3">
-             <h2 className="text-sm font-black uppercase tracking-widest text-[#86868b] mb-8">Performance Architecture</h2>
-             <AnimatedTextReveal text="WE DID NOT INVENT MOVEMENT." className="text-6xl md:text-[7rem] font-black uppercase tracking-tighter leading-[0.85] block" />
-             <AnimatedTextReveal text="WE PERFECTED IT." className="text-6xl md:text-[7rem] font-black uppercase tracking-tighter leading-[0.85] text-accent block mt-4" delay={0.15} />
-          </div>
-          <div className="w-full lg:w-1/3 flex flex-col gap-8 lg:mt-32">
-             <p className="text-2xl font-bold leading-snug">
-                The asymmetrical chassis acts as a kinetic capacitor. It does not simply absorb impact—it weaponizes it.
-             </p>
-             <Link href="/technology" className="text-lg font-black uppercase tracking-widest hover:text-accent transition-colors underline-offset-8 decoration-4 hover:underline self-start">
-               Explore The Physics +
-             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. AGGRESSIVE PRODUCT GRID TEASER */}
-      <section className="relative w-full py-32 bg-secondary/30">
-        <div className="max-w-[1800px] mx-auto px-6 lg:px-16">
-          <div className="flex justify-between items-end mb-16">
-             <h2 className="text-6xl md:text-8xl font-black uppercase tracking-tighter leading-none">The Drop.</h2>
-             <Link href="/shop" className="hidden border-2 border-foreground rounded-full px-6 py-3 font-bold uppercase tracking-widest text-sm hover:bg-foreground hover:text-background transition-colors md:inline-flex">
-                View Entire Collection
-             </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-            
-            {/* Massive Hero Card */}
-            <Link href="/product/prod_x1" className="group relative w-full aspect-square md:aspect-[4/3] bg-[#f2f2f2] dark:bg-[#111] overflow-hidden flex flex-col justify-between p-8 md:p-12 hover:shadow-2xl transition-shadow duration-500">
-              <div className="relative z-10 flex justify-between items-start">
-                <span className="bg-black text-white dark:bg-white dark:text-black px-4 py-2 text-xs font-black uppercase tracking-widest">Running</span>
-                <span className="text-2xl font-black">$240</span>
-              </div>
-              
-              <div className="absolute inset-0 w-full h-full flex items-center justify-center">
-                <motion.div 
-                  initial={{ scale: 1 }}
-                  whileHover={{ scale: 1.05, rotate: -2 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                  className="w-full h-full relative z-0"
-                >
-                  <Image 
-                     src="/images/model_x1.webp"
-                     alt="Model X-1"
-                     fill
-                     sizes="(max-width: 768px) 100vw, 50vw"
-                     className="object-contain p-12 drop-shadow-2xl"
-                  />
-                </motion.div>
-              </div>
-
-              <div className="relative z-10 mt-auto">
-                <h3 className="text-5xl lg:text-7xl font-black uppercase tracking-tighter">Model X-1</h3>
-              </div>
-            </Link>
-
-            {/* Stacked Cards */}
-            <div className="flex flex-col gap-8 lg:gap-12">
-              <Link href="/product/prod_c2" className="group relative w-full h-[50%] bg-[#eaeaea] dark:bg-[#1a1a1a] overflow-hidden flex flex-col justify-end p-8 md:p-12 hover:shadow-2xl transition-shadow duration-500">
-                <div className="absolute top-8 left-8 right-8 z-10 flex justify-between items-start">
-                  <span className="bg-accent text-white px-4 py-2 text-xs font-black uppercase tracking-widest">Competition</span>
-                  <span className="text-2xl font-black">$190</span>
-                </div>
-                <motion.div className="absolute inset-0 w-full h-full" whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300, damping: 30 }}>
-                  <Image src="/images/core_pro.webp" alt="Core Pro" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-bottom opacity-90 group-hover:opacity-100 transition-opacity" />
-                </motion.div>
-                <div className="relative z-10 mt-auto">
-                  <h3 className="text-4xl lg:text-5xl font-black uppercase tracking-tighter text-white drop-shadow-lg">Core Pro</h3>
-                </div>
-              </Link>
-              
-              <Link href="/product/prod_l1" className="group relative w-full h-[50%] bg-black text-white overflow-hidden flex flex-col justify-end p-8 md:p-12 hover:shadow-2xl transition-shadow duration-500">
-                <div className="absolute top-8 left-8 right-8 z-10 flex justify-between items-start">
-                  <span className="bg-white text-black px-4 py-2 text-xs font-black uppercase tracking-widest">Limited</span>
-                  <span className="text-2xl font-black">$320</span>
-                </div>
-                <motion.div className="absolute inset-0 w-full h-full" whileHover={{ scale: 1.05 }} transition={{ type: "spring", stiffness: 300, damping: 30 }}>
-                  <Image src="/images/lumina_core.webp" alt="Lumina Core" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-center opacity-80 group-hover:opacity-100 transition-opacity" />
-                </motion.div>
-                <div className="relative z-10 mt-auto">
-                  <h3 className="text-4xl lg:text-5xl font-black uppercase tracking-tighter drop-shadow-lg">Lumina</h3>
-                </div>
-              </Link>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* 4. CLOSING CAMPAIGN SHOT */}
-      <section className="relative min-h-[80vh] w-full flex items-center justify-center overflow-hidden bg-black text-white">
-        <motion.div
-           initial={{ scale: 1.2 }}
-           whileInView={{ scale: 1 }}
-           transition={{ duration: 1.5, ease: "easeOut" }}
-           viewport={{ once: true }}
-           className="absolute inset-0 w-full h-full opacity-60"
+    <main ref={containerRef} className="relative w-full bg-background flex flex-col overflow-hidden">
+      <section className="relative h-[110svh] w-full flex flex-col items-center justify-center pt-32 pb-20">
+        <UniverseCanvas />
+        <motion.div 
+          style={{ scale: heroScale, opacity: heroOpacity }}
+          className="relative z-10 w-full max-w-[1800px] mx-auto px-6 lg:px-16 flex flex-col items-center text-center pointer-events-none"
         >
-          <Image src="/images/macro_material.webp" alt="Material" fill className="object-cover" />
+          <div ref={heroTextRef} className="overflow-hidden">
+            <h1 className="text-[16vw] lg:text-[14vw] font-black uppercase tracking-tighter leading-[0.75] mb-4 text-white">
+              <span className="char inline-block">D</span>
+              <span className="char inline-block">E</span>
+              <span className="char inline-block">F</span>
+              <span className="char inline-block">Y</span>
+              <br/>
+              <span className="char inline-block text-accent">P</span>
+              <span className="char inline-block text-accent">H</span>
+              <span className="char inline-block text-accent">Y</span>
+              <span className="char inline-block text-accent">S</span>
+              <span className="char inline-block text-accent">I</span>
+              <span className="char inline-block text-accent">C</span>
+              <span className="char inline-block text-accent">S</span>
+            </h1>
+          </div>
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.5, duration: 1 }} className="flex flex-col items-center gap-8">
+            <p className="text-lg md:text-xl font-medium max-w-lg text-white/60 tracking-widest uppercase">Engineered for the unreasonable. <br/> Maximum return. Zero gravity felt.</p>
+            <div className="pointer-events-auto">
+              <MagneticButton>
+                <Link href="/shop" className="bg-accent text-accent-foreground px-12 py-5 rounded-full font-black uppercase tracking-[0.2em] text-sm hover:scale-110 active:scale-95 transition-transform shadow-[0_0_40px_rgba(var(--accent-rgb),0.3)]">Enter The Shop</Link>
+              </MagneticButton>
+            </div>
+          </motion.div>
         </motion.div>
-        
-        <div className="relative z-10 flex flex-col items-center text-center px-6">
-           <h2 className="text-6xl md:text-[9rem] font-black uppercase tracking-tighter leading-[0.85] mb-8">
-             Engineered<br/>Obsession.
-           </h2>
+      </section>
+
+      <VelocityScroll text="QUANTUM PERFORMANCE / DEFY GRAVITY / RADIATION UNIT / " />
+
+      <section className="relative w-full py-40 px-6 lg:px-16 bg-background">
+        <div className="max-w-[1800px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-8 flex flex-col justify-center gap-10">
+               <h2 className="text-sm font-black uppercase tracking-[0.3em] text-accent">Kinetic Capacity</h2>
+               <AnimatedTextReveal text="WE DO NOT ABSORB IMPACT. WE WEAPONIZE IT." className="text-5xl md:text-8xl font-black uppercase tracking-tighter leading-[0.85] text-white" />
+               <p className="text-xl md:text-2xl text-white/40 max-w-2xl leading-relaxed">The asymmetrical carbon chassis acts as a quantum capacitor. It stores latent kinetic energy at the point of compression and releases it with 98% efficiency.</p>
+               <Link href="/technology" className="group flex items-center gap-4 text-white font-black uppercase tracking-widest text-xs">
+                 <span>Explore Physics</span>
+                 <div className="w-12 h-[1px] bg-white/20 group-hover:w-20 group-hover:bg-accent transition-all duration-500" />
+               </Link>
+            </div>
+            <div className="lg:col-span-4 grid grid-cols-1 gap-6">
+              <GlassPanel className="p-10 flex flex-col justify-between aspect-square lg:aspect-auto">
+                <span className="text-7xl font-black text-accent tracking-tighter">0.3</span>
+                <h3 className="text-xs font-black uppercase tracking-widest">Gravity Constant</h3>
+              </GlassPanel>
+              <GlassPanel className="p-10 flex flex-col justify-between aspect-square lg:aspect-auto">
+                <span className="text-7xl font-black text-white tracking-tighter">98%</span>
+                <h3 className="text-xs font-black uppercase tracking-widest">Energy Return</h3>
+              </GlassPanel>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative min-h-[100vh] w-full flex items-center justify-center overflow-hidden bg-black text-white px-6">
+        <video src={withBasePath("/videos/sequences/prod_l1.mp4")} autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover opacity-30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black" />
+        <div className="relative z-10 flex flex-col items-center text-center">
+           <h2 className="text-[12vw] md:text-[10vw] font-black uppercase tracking-tighter leading-[0.8] mb-12">ENGINEERED<br/>FOR THE<br/><span className="text-accent underline decoration-4 underline-offset-[20px]">VOID.</span></h2>
            <MagneticButton>
-              <Link href="/technology" className="bg-accent text-white px-12 py-6 rounded-full font-black uppercase tracking-widest text-lg hover:scale-105 transition-transform shadow-2xl shadow-accent/50">
-                Inside The Lab
-              </Link>
+              <Link href="/technology" className="bg-white text-black px-16 py-8 rounded-full font-black uppercase tracking-[0.3em] text-lg hover:scale-110 transition-transform shadow-[0_0_100px_rgba(255,255,255,0.2)]">Inside The Lab</Link>
            </MagneticButton>
         </div>
       </section>
-
     </main>
   );
 }
